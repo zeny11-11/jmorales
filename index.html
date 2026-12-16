@@ -6,6 +6,8 @@ layout: default
 
 <header id="header">
 
+<canvas class="header-dots" aria-hidden="true"></canvas>
+
 <div id="logo" class="fadeInDown animated">
 
   <h1>JACQUELINE</h1>
@@ -17,252 +19,134 @@ layout: default
 
 </header>
 
-<section id="portfolio_sec">
-<!--<h2 class="portfolio text-focus-in wow" data-wow-delay="2s">SELECTED WORK</h2>--> 
-<div class="gallery_nav">
+<section id="portfolio_sec" class="pf">
+  <h2 class="pf__sr-only">Selected work</h2>
 
-    <ul id="filters" >
-			<li class="underline" data-filter="all">All</li>
-			<li class="underline" data-filter="print">Print</li>
-			<li class="underline" data-filter="web">Web</li>
-			<li class="underline" data-filter="email">Email</li>
-		
-     </ul> 
-        
-</div>
-    
-<div class="gallery_portfolio">
+  <!-- To add a project, copy one <a class="pf__tile"> block below.
+       data-category: web, print or email (drives the filter and its counts)
+       shape: default 3:4, or add pf__tile--tall (2:3) / pf__tile--poster (4:5)
+       href: full image for the lightbox; img: cropped ~900px-wide thumbnail -->
+  <div class="pf__grid chocolat-parent">
 
-   <div id="portfoliolist" class="wow fadeIn animated chocolat-parent" data-wow-delay="1s">
-	   
-	  
-<!-- THUMB -->
-<div class="portfolio web all chocolat-image" >
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/miraclesforkids.org.png" title="Web Design & Development for miraclesforkids.org">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/miraclesforkids.org.png" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Web</h3>
-                                      
-			    <p>Web Design & Development for miraclesforkids.org</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-<!-- THUMB -->
-<div class="portfolio web all chocolat-image" >
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/apch.org.png" title="Web Development for apch.org">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/apch.org.png" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Web</h3>
-                                     
-			    <p>Web Development for apch.org</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->	   
-	   
-<!-- THUMB -->
-<div class="portfolio web all chocolat-image" >
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/shiftcare.jpg" title="Web Design for shiftcare.com">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/shiftcare.jpg" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Web</h3>
-                                     
-			    <p>Web Design for shiftcare.com</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->	
-	   
-<!-- THUMB --><div class="portfolio web all chocolat-image" >
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/Drehm.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/Drehm.jpg" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Web</h3>
-                               
-                                        <p>Web Design for <br> pharma-strategies.eu</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-	   
-<!-- THUMB --><div class="portfolio print all chocolat-image" >
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/DS-Brochure.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images//DS-Brochure.jpg"  alt="" />
-                    <div class="project-overlay">
-                                        <h3>Print</h3>
-                                       
-                                        <p>Brochure Design for <br>The Downey Symphony</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-			
-<!-- THUMB --><div class="portfolio print all chocolat-image" >
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/falcon.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/falcon.jpg"  alt="" />
-                    <div class="project-overlay">
-                                        <h3>Print</h3>
-                                     
-                                        <p>Brochure Design for <br>Falcon Construction</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-	   
-	   
-<!-- THUMB --><div class="portfolio web all chocolat-image">
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/SwiftFinder.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/SwiftFinder.jpg" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Web</h3>
-                                 
-                                        <p>Web Design for swiftfinder.net</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB --> 
-	
-<!-- THUMB --><div class="portfolio email all chocolat-image" >
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/Lancer.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/Lancer.jpg"  alt="" />
-                    <div class="project-overlay">
-                                        <h3>Email</h3>
-                                   
-                                        <p>Email Design for Lancer</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->  
-	   
-	   
-	   
-                                    
-<!-- THUMB <div class="portfolio web all chocolat-image" >
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/Accelerance.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/Accelerance.jpg"  alt="" />
-                    <div class="project-overlay">
-                                        <h3>Web</h3>
-                                        <hr />
-                                        <p>Web Design for Accelerance</p>
-                                    </div>
-                                    </div></a>
-                                    </div> --> 
-                                                                        
-<!-- THUMB --><div class="portfolio print all chocolat-image" >
-            <a class="gallery-item " href="http://www.jacqueline-morales.com/images/gallery-images/HomeforGrandma.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/HomeforGrandma.jpg" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Print</h3>
-                              
-                                        <p>Print Design for Home for Grandma</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-            
+    <a class="pf__tile pf__tile--tall chocolat-image" data-category="web" href="/images/gallery-images/miraclesforkids.org.png" data-title="Web Design &amp; Development for miraclesforkids.org">
+      <img src="/images/gallery-images/thumbs/miraclesforkids.org.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>Miracles for Kids</h3>&nbsp;&middot; <p>Web design &amp; development</p></div>
+      <span class="pf__tag">Web</span>
+    </a>
 
-                                                                        
-<!-- THUMB --><div class="portfolio web all chocolat-image" >
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/L5Cloud.png">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/L5Cloud.png"  alt="" />
-                    <div class="project-overlay">
-                                        <h3>Web</h3>
-                                  
-                                        <p>Web Design for <br> l5cloud.com </p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-	   
- <!-- THUMB --><div class="portfolio print all chocolat-image">
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/HM_branding.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/HM_branding.jpg" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Print</h3>
-                                   
-                                        <p>Design and Branding for Hilda Mora</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->   
-                                 
+    <a class="pf__tile chocolat-image" data-category="web" href="/images/gallery-images/apch.org.png" data-title="Web Development for apch.org">
+      <img src="/images/gallery-images/thumbs/apch.org.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>A Place Called Home</h3>&nbsp;&middot; <p>Web development for apch.org</p></div>
+      <span class="pf__tag">Web</span>
+    </a>
 
-<!-- THUMB --><div class="portfolio print all chocolat-image">
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/BroadStreet.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/BroadStreet.jpg" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Print</h3>
-                                  
-                                        <p>Brochure Design for BroadStreet</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-	   
-	   <!-- THUMB --><div class="portfolio print all chocolat-image">
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/DS-Poster.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/DS-Poster.jpg" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Print</h3>
-                             
-                                        <p>Poster Design for The Downey Symphony</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-	   
-	   <!-- THUMB --><div class="portfolio print all chocolat-image">
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/tchaikovsky-pster.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/tchaikovsky-pster.jpg" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Print</h3>
-                                   
-                                        <p>Poster Design for Kings Theatre</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-                                    
-<!-- THUMB --><div class="portfolio email all chocolat-image">
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/iPage.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/iPage.jpg" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Email</h3>
-                                 
-                                        <p>Email Design for iPage</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-	   
-<!-- THUMB --><div class="portfolio email all chocolat-image">
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/CN-Expo.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/CN-Expo.jpg" alt="" />
-                    <div class="project-overlay">
-                                        <h3>Email</h3>
-                                 
-                                        <p>Email Design and code for Casting Networks</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB -->
-                                   
-<!-- THUMB --><div class="portfolio print all chocolat-image">
-            <a class="gallery-item" href="http://www.jacqueline-morales.com/images/gallery-images/PremierBedding-Coaster.jpg">
-				<div class="portfolio-wrapper">				
-					<img  src="http://www.jacqueline-morales.com/images/gallery-images/PremierBedding-Coaster.jpg"  alt="" />
-                    <div class="project-overlay">
-                                        <h3>Print</h3>
-                                   
-                                        <p>Brochure Design for Coaster Company</p>
-                                    </div>
-                                    </div></a>
-                                    </div><!-- END THUMB --> 
-                                    
- </div>                                                                                                  					
+    <a class="pf__tile chocolat-image" data-category="web" href="/images/gallery-images/shiftcare.jpg" data-title="Web Design for shiftcare.com">
+      <img src="/images/gallery-images/thumbs/shiftcare.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>ShiftCare</h3>&nbsp;&middot; <p>Web design for shiftcare.com</p></div>
+      <span class="pf__tag">Web</span>
+    </a>
+
+    <a class="pf__tile pf__tile--tall chocolat-image" data-category="web" href="/images/gallery-images/Drehm.jpg" data-title="Web Design for pharma-strategies.eu">
+      <img src="/images/gallery-images/thumbs/Drehm.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>Drehm Pharma Strategies</h3>&nbsp;&middot; <p>Web design for pharma-strategies.eu</p></div>
+      <span class="pf__tag">Web</span>
+    </a>
+
+    <a class="pf__tile chocolat-image" data-category="print" href="/images/gallery-images/DS-Brochure.jpg" data-title="Brochure Design for The Downey Symphony">
+      <img src="/images/gallery-images/thumbs/DS-Brochure.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>The Downey Symphony</h3>&nbsp;&middot; <p>Brochure design</p></div>
+      <span class="pf__tag">Print</span>
+    </a>
+
+    <a class="pf__tile pf__tile--tall chocolat-image" data-category="print" href="/images/gallery-images/falcon.jpg" data-title="Brochure Design for Falcon Construction">
+      <img src="/images/gallery-images/thumbs/falcon.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>Falcon Construction</h3>&nbsp;&middot; <p>Brochure design</p></div>
+      <span class="pf__tag">Print</span>
+    </a>
+
+    <a class="pf__tile pf__tile--tall chocolat-image" data-category="web" href="/images/gallery-images/SwiftFinder.jpg" data-title="Web Design for swiftfinder.net">
+      <img src="/images/gallery-images/thumbs/SwiftFinder.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>SwiftFinder</h3>&nbsp;&middot; <p>Web design for swiftfinder.net</p></div>
+      <span class="pf__tag">Web</span>
+    </a>
+
+    <a class="pf__tile chocolat-image" data-category="email" href="/images/gallery-images/Lancer.jpg" data-title="Email Design for Lancer Skin Care">
+      <img src="/images/gallery-images/thumbs/Lancer.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>Lancer Skin Care</h3>&nbsp;&middot; <p>Email design</p></div>
+      <span class="pf__tag">Email</span>
+    </a>
+
+    <a class="pf__tile pf__tile--tall chocolat-image" data-category="print" href="/images/gallery-images/HomeforGrandma.jpg" data-title="Print Design for Home for Grandma">
+      <img src="/images/gallery-images/thumbs/HomeforGrandma.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>Home for Grandma</h3>&nbsp;&middot; <p>Print design</p></div>
+      <span class="pf__tag">Print</span>
+    </a>
+
+    <a class="pf__tile chocolat-image" data-category="web" href="/images/gallery-images/L5Cloud.png" data-title="Web Design for l5cloud.com">
+      <img src="/images/gallery-images/thumbs/L5Cloud.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>L5 Cloud</h3>&nbsp;&middot; <p>Web design for l5cloud.com</p></div>
+      <span class="pf__tag">Web</span>
+    </a>
+
+    <a class="pf__tile chocolat-image" data-category="print" href="/images/gallery-images/HM_branding.jpg" data-title="Design and Branding for Hilda Mora">
+      <img src="/images/gallery-images/thumbs/HM_branding.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>Hilda Mora</h3>&nbsp;&middot; <p>Design and branding</p></div>
+      <span class="pf__tag">Print</span>
+    </a>
+
+    <a class="pf__tile chocolat-image" data-category="print" href="/images/gallery-images/BroadStreet.jpg" data-title="Brochure Design for BroadStreet">
+      <img src="/images/gallery-images/thumbs/BroadStreet.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>BroadStreet</h3>&nbsp;&middot; <p>Brochure design</p></div>
+      <span class="pf__tag">Print</span>
+    </a>
+
+    <a class="pf__tile pf__tile--poster chocolat-image" data-category="print" href="/images/gallery-images/DS-Poster.jpg" data-title="Poster Design for The Downey Symphony">
+      <img src="/images/gallery-images/thumbs/DS-Poster.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>The Downey Symphony</h3>&nbsp;&middot; <p>Poster design</p></div>
+      <span class="pf__tag">Print</span>
+    </a>
+
+    <a class="pf__tile chocolat-image" data-category="print" href="/images/gallery-images/tchaikovsky-pster.jpg" data-title="Poster Design for Kings Theatre">
+      <img src="/images/gallery-images/thumbs/tchaikovsky-pster.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>Kings Theatre</h3>&nbsp;&middot; <p>Poster design</p></div>
+      <span class="pf__tag">Print</span>
+    </a>
+
+    <a class="pf__tile pf__tile--tall chocolat-image" data-category="email" href="/images/gallery-images/iPage.jpg" data-title="Email Design for iPage">
+      <img src="/images/gallery-images/thumbs/iPage.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>iPage</h3>&nbsp;&middot; <p>Email design</p></div>
+      <span class="pf__tag">Email</span>
+    </a>
+
+    <a class="pf__tile chocolat-image" data-category="email" href="/images/gallery-images/CN-Expo.jpg" data-title="Email Design and code for Casting Networks">
+      <img src="/images/gallery-images/thumbs/CN-Expo.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>Casting Networks</h3>&nbsp;&middot; <p>Email design and code</p></div>
+      <span class="pf__tag">Email</span>
+    </a>
+
+    <a class="pf__tile chocolat-image" data-category="print" href="/images/gallery-images/PremierBedding-Coaster.jpg" data-title="Brochure Design for Coaster Company">
+      <img src="/images/gallery-images/thumbs/PremierBedding-Coaster.jpg" alt="" loading="lazy" decoding="async" />
+      <div class="pf__caption"><h3>Coaster Company</h3>&nbsp;&middot; <p>Brochure design</p></div>
+      <span class="pf__tag">Print</span>
+    </a>
+
+  </div>
+
+  <div class="pf__rail">
+    <div class="pf__rail-inner">
+      <button type="button" class="pf__toggle" aria-expanded="false" aria-controls="pf-filters">Filter Work</button>
+      <div class="pf__panel" id="pf-filters">
+        <h3>Categories</h3>
+        <ul>
+          <li><button type="button" class="pf__filter" data-filter="all" aria-pressed="true"><span>All work</span><b></b></button></li>
+          <li><button type="button" class="pf__filter" data-filter="web" aria-pressed="false"><span>Web</span><b></b></button></li>
+          <li><button type="button" class="pf__filter" data-filter="print" aria-pressed="false"><span>Print</span><b></b></button></li>
+          <li><button type="button" class="pf__filter" data-filter="email" aria-pressed="false"><span>Email</span><b></b></button></li>
+        </ul>
+        <button type="button" class="pf__close">Close</button>
+      </div>
     </div>
+  </div>
 </section>
 
 <!--
@@ -297,7 +181,7 @@ would like to work with me.
 <div class="about_div2">
 	<figure class="text-focus-in wow" data-wow-delay="2s">
 	<img src="http://www.jacqueline-morales.com/images/JM.png" class="me"/>
-	<!--<figcaption>I am this serious about Graphic & Web Design</figcaption>-->
+	<figcaption>I am this serious about Graphic & Web Design</figcaption>
        </figure>
 </div>  
 

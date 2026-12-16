@@ -150,6 +150,38 @@
     float: left;
 }
 
+/* Zoomed: the image fills the window width (up to its real size) and scrolls */
+.chocolat-zoomed .chocolat-content{
+    display: flex;
+    box-sizing: border-box;
+    padding: 50px 0 40px;
+    outline: none;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+.chocolat-zoomed .chocolat-content .chocolat-img{
+    position: static;
+    flex: none;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    margin: auto; /* centres short images; tall ones start at the top */
+    cursor: zoom-out;
+}
+/* Let scrolling pass through the bars, and keep the title readable over
+   light images */
+.chocolat-zoomed .chocolat-top,
+.chocolat-zoomed .chocolat-bottom{
+    pointer-events: none;
+}
+.chocolat-zoomed .chocolat-close,
+.chocolat-zoomed .chocolat-fullscreen{
+    pointer-events: auto;
+}
+.chocolat-zoomed .chocolat-bottom{
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
 /* no container mode*/
 body.chocolat-open>.chocolat-overlay{
     z-index:15;

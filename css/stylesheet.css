@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 @import url("https://fonts.googleapis.com/css?family=Montserrat");
 
 * {
@@ -34,6 +34,10 @@ a {
         color:#fff;
 	font-weight:400;
 	letter-spacing:2px;
+}
+
+a:active {
+	color:#656364;
 }
 
 .clearfix {
@@ -115,7 +119,7 @@ nav ul li a {
   bottom: 7px;
   width: 0;
   height: 2px;
-  background: #7bc9ad;
+  background: #9D00FF;
   content: "";
   -webkit-transition: all 0.3s;
   -moz-transition: all 0.3s;
@@ -124,11 +128,15 @@ nav ul li a {
 }
 
 .underline:hover {
-  color: #7bc9ad;
+  color: #9D00FF;
 }
 
 .underline:focus{
   color: #7bc9ad;
+}
+
+.underline:active {
+  color: #656364;
 }
 
 .underline:hover:after {
@@ -142,254 +150,55 @@ nav ul li a {
    width:100%;
    height:600px;
    height:100vh;
-   background: #1b1b1b;
-   overflow-x: hidden;
+   background: #131314;
+   overflow: hidden;
    text-align:center;
    z-index:0;
    top:0;
    position: sticky;
+   /* Name size. The subtitle is a fixed share of it so that "Jacqueline"
+      and "Web Designer" end up exactly the same width. */
+   --name: min(23.5vw, 11.25rem, 28vh);
 }
 
+/* Animated dot background, drawn by js/header-dots.js */
+.header-dots {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   pointer-events: none;
+}
 
 #header #logo {
-	position:relative;
-	top:30%;
-	display:flex;
-	flex-direction: column;
-	justify-content: center;
-	align-content: center;
-	margin: 0 auto;
-}
-
-#subtitle-wrapper {
-	width: fit-content;
-	display: inline;
-	margin: 0 auto;
+   position: relative;
+   top: 50%;
+   translate: 0 -50%;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   font-family: 'Bebas Neue', sans-serif;
+   letter-spacing: 0;
 }
 
 #header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 6.25rem;
-    font-weight:600;
-    letter-spacing: -1px;
-    line-height: 50px;
-    text-transform: uppercase;
-    margin-top: 7px;
+   font-size: var(--name);
+   font-weight: 400;
+   line-height: .84;
 }
 
 #header h3 {
-    font-family: 'Playfair Display', serif;
-    color: #656364;
-    font-style: normal;
-    font-size: 5.8rem;
-    font-weight: 600;
-    /*text-transform: uppercase;*/
-    letter-spacing: 1px;
-    margin-top: 70px;
-    text-align: left;
-}
-
-@media only screen and (max-width: 650px) {
-#header #logo {
-    top: 30%;
-}
-	
-#header h1 {
-	font-size: 5rem;
-}
-
-#header h3 {
-	font-size: 4.7rem;
-	margin-top: 50px;
-  }
-
-}
-
-@media only screen and (max-width: 550px) {
-#header h1 {
-  font-size: 3.3rem;
-  margin-bottom: 1px;
-}
-
-#header h3 {
- font-size: 2.9rem;
- margin-top: 20px;
-
-   }
-}
-
-@media only screen and (max-width: 450px) {
-#header h1 {
-  font-size: 3rem;
-  margin-bottom: 1px;
-}
-
-#header h3 {
- font-size: 2.5rem;
- margin-top: 10px;
-
-   }
-}
-
-@media only screen and (max-width: 350px) {
-	#header h1 {
-  font-size: 2.7rem;
-  margin-bottom: 1px;
-}
-
-#header h3 {
- font-size: 2.2rem;
-  margin-top:10px
-
-   }
+   color: #656364;
+   font-size: calc(var(--name) * .8036);
+   font-weight: 400;
+   line-height: .88;
+   text-align: left;
+   white-space: nowrap;
 }
 
 
-/* ************** PORTFOLIO ********************/
-
-#portfolio_sec {
-    background-color:#131314;
-    color:#ffffff;
-    padding-top:150px;
-    width:100%;
-    margin: 0 auto;
-    z-index: 5;
-    position: sticky;
-}
-
-.gallery_nav {
- position: relative; 
- width: 100%; 
- margin: 0 auto; 
-  -webkit-transition: all 1s ease;
-  -moz-transition: all 1s ease;
-  -o-transition: all 1s ease;
-  transition: all 1s ease;
-  text-align:center;
-  padding:20px 0 20px 0;
-}
-
-.gallery_portfolio { 
-   position: relative; 
-   width: 100%; 
-   margin: 0 auto; 
-   -webkit-transition: all 1s ease;
-    -moz-transition: all 1s ease;
-    -o-transition: all 1s ease;
-    transition: all 1s ease;
-    text-align:center;
-}
- 
-#filters {
-  list-style:none;
-  padding:0;
-  text-align:center;
-  margin:0 auto;
-  position: relative;
-  display: inline-block;
-}
-
-#filters .underline:after {
-  background: #ffffff;
-}
-
-#filters li {
-  float:left;
-  display:inline-block;
-  padding:15px 10px;		
-  text-decoration:none;
-  color:#ffffff;
-  cursor: pointer;
-}
-
-#filters li:hover {
-     color: #ffffff;
-}
-	
-#portfoliolist {
-  text-align:center;
-  width:100%;
-  margin:0 auto;
-  padding-top:30px;
-  padding-bottom:100px;
-}
-
-#portfoliolist .portfolio {
-  width:300px;
-  height:300px;
-  margin-bottom:20px;
-  margin-left:20px;
-  display:inline-block;
-  overflow:hidden;
-  text-align:center;
-  position:relative;
-  box-sizing: border-box;
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
-  -o-box-sizing: border-box;
-}
-
-.portfolio:hover .project-overlay {
-  transition: all 0.3s ease-in-out 0s;
-  visibility: visible;
-  opacity: 1;
-}
-
-.project-overlay {
-  background: #1b1b1b;
-  border : none/*2px solid #00DFFF*/;
-  visibility: hidden;
-  position: absolute;
-  text-align:left;
-  padding:20px;
-  color: #ffffff;
-  height: 100%;
-  width: 100%;
-  opacity: 0;
-  left: 0;
-  top: 0;
-  margin:0 auto;
-}
-
-.project-overlay > h3 { 
-   line-height:30px;
-   padding-bottom:10px;
-   text-align:left;
-   font-weight:400;
-   margin:0 auto 0 10px;
-   text-transform:uppercase;
-}
-
-.project-overlay > p { 
-   line-height:20px;
-   padding-top:15px;
-   width:240px;
-   margin:0 0 0 10px;
-   font-size:14px;
-   text-align:left;
-   max-width:270px;
-}
-
-.project-overlay hr {
-    width : 80%;
-    margin:0 auto 0 10px;
-    border: solid 1px #fff;
-}
-
-.portfolio-wrapper {
-    overflow:hidden;
-    position: relative !important;
-    cursor:pointer;
-}
-
-.portfolio img {
-    max-width:200%;
-    position: relative;
-    top:-120px;
-    left:-120px;
-    opacity: .5;
-}
-
+/* Portfolio styles live in portfolio.css */
 
 
 /************** ABOUT  *****************/
@@ -498,6 +307,14 @@ footer a {
     color: #ffffff;
 }
 
+footer a:hover {
+    color: #9D00FF;
+}
+
+footer a:active {
+    color: #656364;
+}
+
 /**footer a.underline {
     color:#ffffff!important;
 }
@@ -507,9 +324,10 @@ footer .underline:after {
 
 .contact {
 	color:#ffffff;
-	font-family: 'Playfair Display', serif;
+	font-family: 'Bebas Neue', sans-serif;
+	letter-spacing: 0;
 	font-size:3rem;
-	font-weight:600;
+	font-weight:400;
 	line-height:3rem;
 	text-align: left!important;
 	
@@ -518,67 +336,6 @@ footer .underline:after {
 
 
 	
-
-/*  #Mobile  for Portfolio-  */
-@media only screen and (max-width: 660px) {
-
-#portfoliolist .portfolio {
-   width:250px;
-   height:250px;
-   margin-left:10px;
-   margin-bottom:10px;
-}
-
-.project-overlay > * { 
-   display:none;
-  }
-}
-
-@media only screen and (max-width: 522px) {
-
-#portfoliolist .portfolio {
-   width:230px;
-   height:230px;
- }
-}
-
-@media only screen and (max-width: 482px) {
-
-#portfoliolist .portfolio {
-    width:200px;
-    height:200px;
-  }
-}
-
-@media only screen and (max-width: 422px) {
-
-#portfoliolist .portfolio {
-   width:170px;
-   height:170px;
-   margin-bottom:2px;
-}
-
-.portfolio img {
-   max-width:200%;
-   position: relative;
-   top:-60px;
-   left:-60px;
-  }
-}
-
-@media only screen and (max-width: 382px) {
-
-#portfoliolist .portfolio {
-   width:150px;
-   height:150px;
-   margin-bottom:2px;
-  }
-}
-
-@media only screen and (max-width: 900px) {
-#portfoliolist .portfolio:nth-child(even) { margin-left:7px;}
-#portfoliolist .portfolio:nth-child(odd) { margin-right:7px; margin-left:0;}
-}
 
 @media only screen and (max-width: 1024px) {
 	
@@ -594,12 +351,6 @@ footer .underline:after {
 /************** END MOBILE NAV  *****************/
 	
 
-#portfolio_sec {
-   padding-top:50px;
-}
-
-#portfoliolist .portfolio:nth-child(even) { margin-left:1px;}
-#portfoliolist .portfolio:nth-child(odd) { margin-right:1px; margin-left:0;}
 
 
 #about_sec {

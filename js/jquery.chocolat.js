@@ -28,7 +28,7 @@
 
         this.element.find(this.settings.imageSelector).each(function () {
             that.settings.images.push({
-                title  : $(this).attr('title'),
+                title  : $(this).data('title'),
                 src    : $(this).attr(that.settings.imageSource),
                 height : false,
                 width  : false
@@ -291,6 +291,8 @@
                 return;
             }
 
+            this.zoomOut();
+
             var els = [
                 this.elems.overlay[0],
                 this.elems.loader[0],
@@ -524,55 +526,14 @@
                     }
             });
 
-            this.elems.wrapper.mousemove(function( e ) {
-                if (that.settings.initialZoomState === null) {
-                    return;
-                }
-                if (that.elems.img.is(':animated')) {
-                    return;
-                }
-
-                var pos = $(this).offset();
-                var height = $(this).height();
-                var width = $(this).width();
-
-                var currentImage = that.settings.images[that.settings.currentImage];
-                var imgWidth = currentImage.width;
-                var imgHeight = currentImage.height;
-
-                var coord = [e.pageX - width/2 - pos.left, e.pageY - height/2 - pos.top];
-
-                var mvtX = 0;
-                if (imgWidth > width) {
-                    var paddingX = that.settings.zoomedPaddingX(imgWidth, width);
-                    mvtX = coord[0] / (width / 2);
-                    mvtX = ((imgWidth - width)/ 2  + paddingX) * mvtX;
-                }
-
-                var mvtY = 0;
-                if (imgHeight > height) {
-                    var paddingY = that.settings.zoomedPaddingY(imgHeight, height);
-                    mvtY = coord[1] / (height / 2);
-                    mvtY = ((imgHeight - height) / 2  + paddingY) * mvtY;
-                }
-
-                var animation = {
-                    'margin-left': - mvtX + 'px',
-                    'margin-top': - mvtY + 'px'
-                };
-                if (typeof e.duration !== 'undefined') {
-                    $(that.elems.img).stop(false, true).animate(animation, e.duration);
-                }
-                else {
-                    $(that.elems.img).stop(false, true).css(animation);
-                }
-
-            });
             $(window).on('resize', function() {
                 if (!that.settings.initialized || that.settings.currentImage === false)  {
                     return;
                 }
                 that.debounce(50, function() {
+                    if (that.settings.initialZoomState !== null || that.settings.currentImage === false) {
+                        return;
+                    }
                     var fitting = that.fit(that.settings.currentImage, that.elems.wrapper);
                     that.center(fitting.width, fitting.height, fitting.left, fitting.top, 0);
                     that.zoomable();
@@ -597,19 +558,19 @@
             }
         },
 
-        zoomIn : function (e) {
+        // The zoomed image is a normal scrolling area (wheel, trackpad, touch,
+        // scrollbar, arrow keys) that always opens at the top.
+        // Its layout is in chocolat.css under .chocolat-zoomed.
+        zoomIn : function () {
             this.settings.initialZoomState = this.settings.imageSize;
-            this.settings.imageSize = 'native';
-
-            var event = $.Event('mousemove');
-            event.pageX = e.pageX;
-            event.pageY = e.pageY;
-            event.duration = this.settings.duration;
-            this.elems.wrapper.trigger(event);
 
             this.elems.domContainer.addClass('chocolat-zoomed');
-            var fitting = this.fit(this.settings.currentImage, this.elems.wrapper);
-            return this.center(fitting.width, fitting.height, fitting.left, fitting.top, this.settings.duration);
+            this.elems.content
+                .stop(true, true)
+                .css({ 'width': '100%', 'height': '100%', 'left': 0, 'top': 0, 'overflow': 'auto' })
+                .attr('tabindex', -1)
+                .scrollTop(0);
+            this.elems.content[0].focus({ preventScroll: true });
         },
 
         zoomOut : function (e, duration) {
@@ -620,8 +581,8 @@
 
             this.settings.imageSize = this.settings.initialZoomState;
             this.settings.initialZoomState = null;
-            this.elems.img.animate({'margin': 0}, duration);
 
+            this.elems.content.scrollTop(0);
             this.elems.domContainer.removeClass('chocolat-zoomed');
             var fitting = this.fit(this.settings.currentImage, this.elems.wrapper);
             return this.center(fitting.width, fitting.height, fitting.left, fitting.top, duration);
@@ -715,33 +676,7 @@
         initialized       : false,
         timer             : false,
         timerDebounce     : false,
-        images            : [
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/miraclesforkids.org.png', title: 'Web Development for miraclesforkids.org'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/apch.org.png', title: 'Web Development for apch.org'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/shiftcare.jpg', title: 'Web Design for Shiftcare.com'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/Drehm.jpg', title: 'Web Design for pharma-strategies.eu'},
-                            
-                             {src:'http://www.jacqueline-morales.com/images/gallery-images/DS-Brochure.jpg', title: 'Brochure Design for The Downey Symphony'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/falcon.jpg', title: 'Brochure Design for Falcon Construction'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/SwiftFinder.jpg', title: 'Web Design for swiftfinder.net'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/Lancer.jpg', title: 'Email Design for Lancer Skin Care'},
-                            
-                        /*    {src:'http://www.jacqueline-morales.com/images/gallery-images/Accelerance.jpg', title: 'Web Design for Accelerance'}, */
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/HomeforGrandma.jpg', title: 'Print Design for Home for Grandma'},
-                          /* {src:'http://www.jacqueline-morales.com/images/gallery-images/PrimeCity.png', title: 'Web Design for primecitydevelopments.co.uk'},*/
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/L5Cloud.png', title: 'Web Design for L5cloud.com'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/HM_branding.jpg', title: 'Design and Branding for Hilda Mora'},
-                            
-            
-                          /* {src:'http://www.jacqueline-morales.com/images/gallery-images/AirPurifiers.jpg', title: 'Email Design and code for Air Purifiers America'}, */
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/BroadStreet.jpg', title: 'Brochure Design for BroadStreet'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/DS-Poster.jpg', title: 'Poster Design for The Downey Symphony'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/tchaikovsky-pster.jpg', title: 'Poster Design for Kings Theatre'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/iPage.jpg', title: 'Email Design for iPage'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/CN.jpg', title: 'Email design and code for Casting Networks'},
-                            {src:'http://www.jacqueline-morales.com/images/gallery-images/PremierBedding-Coaster.jpg', title: 'Brochure Design for Coaster Company'},
-
-                            ],
+        images            : [], // filled from the .chocolat-image links on the page
         enableZoom        : true,
         imageSource       : "href",
         afterInitialize   : function () {},
