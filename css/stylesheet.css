@@ -326,12 +326,18 @@ footer .underline:after {
 	color:#ffffff;
 	font-family: 'Bebas Neue', sans-serif;
 	letter-spacing: 0;
-	font-size:3rem;
+	font-size:clamp(5rem, 9vw, 8rem);
 	font-weight:400;
-	line-height:3rem;
+	line-height:.88;
 	text-align: left!important;
 	
 
+}
+
+/* Arrows follow the width of the words, so the block stays centred */
+.contact marquee {
+	width: 0;
+	min-width: 100%;
 }
 
 
