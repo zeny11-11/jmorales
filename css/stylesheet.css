@@ -294,6 +294,11 @@ footer {
     position: sticky;
 }
 
+/* Keeps the link above the dot background */
+#contact-wrapper {
+    position: relative;
+}
+
 footer p {
     display:inline-block; 
     max-width:600px; 

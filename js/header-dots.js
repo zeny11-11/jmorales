@@ -1,12 +1,7 @@
-/* Header background: a fine grid of square dots. Most are dim, a few twinkle,
+/* Header and footer background: a fine grid of square dots. Most are dim, a few twinkle,
    a faint ripple passes through now and then, and dots stir near the cursor.
-   Drawn on one canvas by the graphics card; stops when the header is covered. */
+   Drawn on a canvas by the graphics card; stops while out of sight. */
 (function () {
-  var header = document.getElementById('header');
-  var canvas = header && header.querySelector('.header-dots');
-  var gl = canvas && canvas.getContext('webgl', { antialias: false });
-  if (!gl) return; // plain dark header
-
   // Easy things to tune
   var SPACING = 6.25;                 // px between dots
   var ACCENT  = [0.482, 0.788, 0.678]; // #7bc9ad, the glow around the cursor
@@ -53,87 +48,100 @@
     '}'
   ].join('\n');
 
-  function shader(type, source) {
-    var s = gl.createShader(type);
-    gl.shaderSource(s, source);
-    gl.compileShader(s);
-    return s;
+  // Runs the effect on the canvas inside `host`; `hidden` says when to pause
+  function dots(host, hidden) {
+    var canvas = host && host.querySelector('.header-dots');
+    var gl = canvas && canvas.getContext('webgl', { antialias: false });
+    if (!gl) return; // plain dark background
+
+    function shader(type, source) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, source);
+      gl.compileShader(s);
+      return s;
+    }
+
+    var program = gl.createProgram();
+    gl.attachShader(program, shader(gl.VERTEX_SHADER, VERTEX));
+    gl.attachShader(program, shader(gl.FRAGMENT_SHADER, FRAGMENT));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.bindAttribLocation(program, 0, 'p');
+    gl.vertexAttribPointer(gl.getAttribLocation(program, 'p'), 2, gl.FLOAT, false, 0, 0);
+
+    var at = {};
+    ['size', 'pointer', 'ratio', 'time', 'spacing', 'stir', 'accent'].forEach(function (n) {
+      at[n] = gl.getUniformLocation(program, n);
+    });
+    gl.uniform1f(at.spacing, SPACING);
+    gl.uniform3fv(at.accent, ACCENT);
+
+    var calm    = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var mouse   = { x: -999, y: -999 }, eased = { x: -999, y: -999 };
+    var stir    = 0, frame = 0, width = 0, height = 0;
+
+    function resize() {
+      width = host.clientWidth;
+      height = host.clientHeight;
+      if (!width) return;
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(at.size, width, height);
+      gl.uniform1f(at.ratio, ratio);
+      draw(performance.now());
+    }
+
+    function draw(now) {
+      eased.x += (mouse.x - eased.x) * 0.16;
+      eased.y += (mouse.y - eased.y) * 0.16;
+      stir *= 0.965; // settles once the cursor stops
+      gl.uniform2f(at.pointer, eased.x, eased.y);
+      gl.uniform1f(at.stir, stir);
+      gl.uniform1f(at.time, now / 1000);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+
+    function loop(now) {
+      frame = 0;
+      if (calm.matches || hidden()) return;
+      draw(now);
+      frame = requestAnimationFrame(loop);
+    }
+
+    function wake() {
+      if (!frame) frame = requestAnimationFrame(loop);
+    }
+
+    host.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || calm.matches) return;
+      var box = host.getBoundingClientRect();
+      mouse.x = e.clientX - box.left;
+      mouse.y = e.clientY - box.top;
+      if (stir < 0.02) { eased.x = mouse.x; eased.y = mouse.y; }
+      stir = Math.min(1, stir + 0.12);
+    });
+
+    new ResizeObserver(resize).observe(host);
+    window.addEventListener('scroll', wake, { passive: true });
+    calm.addEventListener('change', wake);
+    wake();
   }
 
-  var program = gl.createProgram();
-  gl.attachShader(program, shader(gl.VERTEX_SHADER, VERTEX));
-  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, FRAGMENT));
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-  gl.useProgram(program);
-
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.bindAttribLocation(program, 0, 'p');
-  gl.vertexAttribPointer(gl.getAttribLocation(program, 'p'), 2, gl.FLOAT, false, 0, 0);
-
-  var at = {};
-  ['size', 'pointer', 'ratio', 'time', 'spacing', 'stir', 'accent'].forEach(function (n) {
-    at[n] = gl.getUniformLocation(program, n);
-  });
-  gl.uniform1f(at.spacing, SPACING);
-  gl.uniform3fv(at.accent, ACCENT);
-
-  var calm    = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var work    = document.getElementById('portfolio_sec');
-  var mouse   = { x: -999, y: -999 }, eased = { x: -999, y: -999 };
-  var stir    = 0, frame = 0, width = 0, height = 0;
-
-  function resize() {
-    width = header.clientWidth;
-    height = header.clientHeight;
-    if (!width) return;
-    var ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform2f(at.size, width, height);
-    gl.uniform1f(at.ratio, ratio);
-    draw(performance.now());
-  }
-
-  function draw(now) {
-    eased.x += (mouse.x - eased.x) * 0.16;
-    eased.y += (mouse.y - eased.y) * 0.16;
-    stir *= 0.965; // settles once the cursor stops
-    gl.uniform2f(at.pointer, eased.x, eased.y);
-    gl.uniform1f(at.stir, stir);
-    gl.uniform1f(at.time, now / 1000);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-
-  function covered() {
+  // The header stays put while the portfolio slides over it
+  var work = document.getElementById('portfolio_sec');
+  dots(document.getElementById('header'), function () {
     return work && work.getBoundingClientRect().top <= 0;
-  }
-
-  function loop(now) {
-    frame = 0;
-    if (calm.matches || covered()) return;
-    draw(now);
-    frame = requestAnimationFrame(loop);
-  }
-
-  function wake() {
-    if (!frame) frame = requestAnimationFrame(loop);
-  }
-
-  header.addEventListener('pointermove', function (e) {
-    if (e.pointerType === 'touch' || calm.matches) return;
-    var box = header.getBoundingClientRect();
-    mouse.x = e.clientX - box.left;
-    mouse.y = e.clientY - box.top;
-    if (stir < 0.02) { eased.x = mouse.x; eased.y = mouse.y; }
-    stir = Math.min(1, stir + 0.12);
   });
 
-  new ResizeObserver(resize).observe(header);
-  window.addEventListener('scroll', wake, { passive: true });
-  calm.addEventListener('change', wake);
-  wake();
+  var footer = document.querySelector('footer');
+  dots(footer, function () {
+    return footer.getBoundingClientRect().top >= window.innerHeight;
+  });
 })();
