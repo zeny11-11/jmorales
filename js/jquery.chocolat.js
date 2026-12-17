@@ -609,7 +609,7 @@
                                 'scale(' + before.width / after.width + ')'
                 },
                 { transformOrigin : '0 0', transform : 'none' }
-            ], { duration : this.settings.zoomDuration, easing : 'ease-in-out' });
+            ], { duration : this.settings.zoomDuration, easing : 'ease-in-out', fill : 'backwards' });
         },
 
         stopGlide : function () {
