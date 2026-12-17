@@ -16,7 +16,6 @@
     'precision highp float;',
     'uniform vec2 size, pointer;',
     'uniform float ratio, time, spacing, stir;',
-    'uniform vec4 words;',            // left, top, right, bottom of the title
     'uniform vec3 accent;',
     'float rand(vec2 c, float k){',
     '  vec3 q = fract(vec3(c.xyx) * .1031 + k * .137);',
@@ -43,9 +42,6 @@
     '  float ring = (length(home - size * .5) - beat * 240.) / 34.;',
     '  glow += .16 * exp(-ring * ring) * (1. - beat / 9.);',
 
-    // quieter behind the title so it stays easy to read
-    '  float gap = length(clamp(home, words.xy, words.zw) - home);',
-    '  glow *= mix(.35, 1., smoothstep(0., 40., gap));',
     '  glow += near * .55;',
 
     '  float half_ = .7 + .45 * c + near * .7;',
@@ -78,7 +74,7 @@
   gl.vertexAttribPointer(gl.getAttribLocation(program, 'p'), 2, gl.FLOAT, false, 0, 0);
 
   var at = {};
-  ['size', 'pointer', 'ratio', 'time', 'spacing', 'stir', 'words', 'accent'].forEach(function (n) {
+  ['size', 'pointer', 'ratio', 'time', 'spacing', 'stir', 'accent'].forEach(function (n) {
     at[n] = gl.getUniformLocation(program, n);
   });
   gl.uniform1f(at.spacing, SPACING);
@@ -86,7 +82,6 @@
 
   var calm    = window.matchMedia('(prefers-reduced-motion: reduce)');
   var work    = document.getElementById('portfolio_sec');
-  var title   = document.getElementById('logo');
   var mouse   = { x: -999, y: -999 }, eased = { x: -999, y: -999 };
   var stir    = 0, frame = 0, width = 0, height = 0;
 
@@ -100,11 +95,6 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(at.size, width, height);
     gl.uniform1f(at.ratio, ratio);
-
-    var top  = title.offsetTop - title.offsetHeight / 2; // centred with translate
-    var text = document.getElementById('subtitle-wrapper');
-    gl.uniform4f(at.words, text.offsetLeft, top,
-      text.offsetLeft + text.offsetWidth, top + title.offsetHeight);
     draw(performance.now());
   }
 
@@ -143,7 +133,6 @@
   });
 
   new ResizeObserver(resize).observe(header);
-  new ResizeObserver(resize).observe(title); // the web font changes its size
   window.addEventListener('scroll', wake, { passive: true });
   calm.addEventListener('change', wake);
   wake();
