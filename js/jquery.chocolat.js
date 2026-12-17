@@ -118,6 +118,7 @@
             var that = this;
             var fitting;
 
+            this.stopGlide();
             this.settings.currentImage = i;
             this.description();
             this.pagination();
@@ -514,7 +515,7 @@
             this.elems.wrapper
                 .off('click.chocolat')
                 .on('click.chocolat', function(e) {
-                    return that.zoomOut();
+                    return that.glide(that.zoomOut);
             });
 
             this.elems.wrapper.find('.chocolat-img')
@@ -522,7 +523,7 @@
                 .on('click.chocolat', function(e) {
                     if (that.settings.initialZoomState === null && that.elems.domContainer.hasClass('chocolat-zoomable')) {
                         e.stopPropagation();
-                        return that.zoomIn(e);
+                        return that.glide(that.zoomIn);
                     }
             });
 
@@ -573,8 +574,7 @@
             this.elems.content[0].focus({ preventScroll: true });
         },
 
-        // Snaps straight back to the fitted size: animating the box would squash
-        // the image on the way.
+        // Changes size instantly; glide() adds the movement.
         zoomOut : function () {
             if (this.settings.initialZoomState === null || this.settings.currentImage === false) {
                 return;
@@ -586,6 +586,37 @@
             this.elems.domContainer.removeClass('chocolat-zoomed');
             var fitting = this.fit(this.settings.currentImage, this.elems.wrapper);
             return this.center(fitting.width, fitting.height, fitting.left, fitting.top, 0);
+        },
+
+        // Runs zoomIn or zoomOut, then eases the image from where it was to where
+        // it ended up. Width and height are scaled together, so the image never
+        // stretches. Speed is settings.zoomDuration.
+        glide : function (change) {
+            var img    = this.elems.img[0];
+            var before = img.getBoundingClientRect();
+            this.stopGlide();
+            change.call(this);
+
+            var after = img.getBoundingClientRect();
+            if (!img.animate || !before.width || !after.width || before.width === after.width ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+            this.settings.gliding = img.animate([
+                {
+                    transformOrigin : '0 0',
+                    transform : 'translate(' + (before.left - after.left) + 'px,' + (before.top - after.top) + 'px) ' +
+                                'scale(' + before.width / after.width + ')'
+                },
+                { transformOrigin : '0 0', transform : 'none' }
+            ], { duration : this.settings.zoomDuration, easing : 'ease-in-out' });
+        },
+
+        stopGlide : function () {
+            if (this.settings.gliding) {
+                this.settings.gliding.cancel();
+                this.settings.gliding = null;
+            }
         },
 
         setDomContainer : function() {
@@ -667,6 +698,7 @@
         loop              : false,
         linkImages        : true,
         duration          : 300,
+        zoomDuration      : 450, // zoom in / out, in milliseconds
         setTitle          : '',
         separator2        : '/',
         setIndex          : 0,
