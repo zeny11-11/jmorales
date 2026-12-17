@@ -213,7 +213,7 @@
         },
 
         change : function(signe) {
-            this.zoomOut(0);
+            this.zoomOut();
             this.zoomable();
 
             var requestedImage = this.settings.currentImage + parseInt(signe);
@@ -514,7 +514,7 @@
             this.elems.wrapper
                 .off('click.chocolat')
                 .on('click.chocolat', function(e) {
-                    return that.zoomOut(e);
+                    return that.zoomOut();
             });
 
             this.elems.wrapper.find('.chocolat-img')
@@ -573,19 +573,19 @@
             this.elems.content[0].focus({ preventScroll: true });
         },
 
-        zoomOut : function (e, duration) {
+        // Snaps straight back to the fitted size: animating the box would squash
+        // the image on the way.
+        zoomOut : function () {
             if (this.settings.initialZoomState === null || this.settings.currentImage === false) {
                 return;
             }
-            duration = duration || this.settings.duration;
-
             this.settings.imageSize = this.settings.initialZoomState;
             this.settings.initialZoomState = null;
 
-            this.elems.content.scrollTop(0);
+            this.elems.content.stop(true, true).scrollTop(0);
             this.elems.domContainer.removeClass('chocolat-zoomed');
             var fitting = this.fit(this.settings.currentImage, this.elems.wrapper);
-            return this.center(fitting.width, fitting.height, fitting.left, fitting.top, duration);
+            return this.center(fitting.width, fitting.height, fitting.left, fitting.top, 0);
         },
 
         setDomContainer : function() {
